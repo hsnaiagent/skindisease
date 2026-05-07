@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DermAssist — Skin Disease Identification</title>
+    <meta
+      name="description"
+      content="A clinical assessment tool that identifies common skin conditions from observed symptoms."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      // Apply persisted theme + language before paint to avoid flash.
+      (function () {
+        try {
+          var saved = localStorage.getItem("dermassist.theme");
+          var prefDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme = saved || (prefDark ? "dark" : "light");
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
+        try {
+          var lang = localStorage.getItem("dermassist.lang");
+          if (lang === "ar") {
+            document.documentElement.lang = "ar";
+            document.documentElement.dir = "rtl";
+          }
+        } catch (e2) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+    <header class="site-header" role="banner">
+      <div class="site-header__inner">
+        <div class="brand">
+          <span class="brand__plate">
+            <img src="Uni_logo.png" alt="Taibah University" />
+          </span>
+        </div>
+
+        <div class="header-meta" data-i18n-aria="metaAria">
+          <div class="header-meta__row">
+            <span class="header-meta__label" data-i18n="meta.course">Course</span>
+            <span class="header-meta__value">AI201</span>
+          </div>
+          <div class="header-meta__row">
+            <span class="header-meta__label" data-i18n="meta.supervised"
+              >Supervised by</span
+            >
+            <span class="header-meta__value">Prof. Nawaf Alharbe</span>
+          </div>
+        </div>
+
+        <div class="header-tools">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button
+              type="button"
+              id="btn-lang-en"
+              class="lang-switch__btn"
+              aria-pressed="true"
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              id="btn-lang-ar"
+              class="lang-switch__btn"
+              aria-pressed="false"
+            >
+              عربي
+            </button>
+          </div>
+          <button
+          type="button"
+          id="btn-theme"
+          class="icon-btn theme-toggle"
+          aria-label="Switch theme"
+          title="Switch theme"
+        >
+          <svg
+            class="icon icon-sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg
+            class="icon icon-moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="site-main">
+      <section class="hero">
+        <h1 class="hero__title" data-i18n="hero.title">Skin Disease Identification</h1>
+        <p class="hero__subtitle" data-i18n="hero.subtitle">
+          Select the symptoms you can observe. The system reasons across a
+          medically informed rule base and returns the most likely condition
+          along with first-line care guidance.
+        </p>
+      </section>
+
+      <aside
+        class="disclaimer"
+        role="note"
+        data-i18n-aria="disclaimer.aria"
+        aria-label="Medical disclaimer"
+      >
+        <svg
+          class="disclaimer__icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+          <line x1="12" y1="9" x2="12" y2="13" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
+        <div>
+          <strong data-i18n="disclaimer.strong">Educational use only.</strong>
+          <span data-i18n="disclaimer.body">
+            This tool does not replace evaluation by a qualified healthcare
+            professional. Always seek medical advice for diagnosis and
+            treatment.
+          </span>
+        </div>
+      </aside>
+
+      <div class="layout">
+        <section
+          class="card panel panel--symptoms"
+          aria-labelledby="symptoms-heading"
+        >
+          <header class="panel__header">
+            <div>
+              <h2 id="symptoms-heading" class="panel__title" data-i18n="panel.symptomsTitle">
+                Observed symptoms
+              </h2>
+              <p class="panel__subtitle" data-i18n="panel.symptomsSubtitle">
+                Tap each symptom you can confirm.
+              </p>
+            </div>
+            <span
+              id="selected-count"
+              class="count-pill"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              0 selected
+            </span>
+          </header>
+
+          <form id="symptom-form" autocomplete="off">
+            <!-- Grouped chip checkboxes are injected by app.js -->
+          </form>
+
+          <footer class="panel__actions">
+            <p class="panel__live" aria-hidden="true">
+              <span class="live-dot"></span>
+              <span data-i18n="panel.liveHint">Diagnosis updates automatically</span>
+            </p>
+            <button type="button" id="btn-reset" class="btn btn--ghost" data-i18n="btn.reset">
+              Reset
+            </button>
+          </footer>
+        </section>
+
+        <section
+          class="card panel panel--result"
+          aria-labelledby="result-heading"
+        >
+          <header class="panel__header">
+            <div>
+              <h2 id="result-heading" class="panel__title" data-i18n="panel.resultTitle">
+                Assessment
+              </h2>
+              <p id="status" class="status status--muted" data-i18n="status.init">
+                Initializing assessment engine…
+              </p>
+            </div>
+            <button
+              type="button"
+              id="btn-print"
+              class="icon-btn print-btn hidden"
+              data-i18n-aria="btn.printAria"
+              data-i18n-title="btn.printTitle"
+              aria-label="Print this assessment"
+              title="Print"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path
+                  d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"
+                />
+                <rect x="6" y="14" width="12" height="8" />
+              </svg>
+            </button>
+          </header>
+
+          <div id="result-region" class="result-region" data-state="empty">
+            <!-- Empty state -->
+            <div class="result-state result-state--empty">
+              <svg
+                class="result-state__art"
+                viewBox="0 0 80 80"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="40" cy="40" r="30" />
+                <path d="M28 44c4 6 20 6 24 0" />
+                <circle cx="32" cy="34" r="2" fill="currentColor" />
+                <circle cx="48" cy="34" r="2" fill="currentColor" />
+              </svg>
+              <p class="result-state__title" data-i18n="state.empty.title">
+                Ready when you are
+              </p>
+              <p class="result-state__hint" data-i18n="state.empty.hint">
+                Select the symptoms you observe; the assessment updates as you
+                go.
+              </p>
+            </div>
+
+            <!-- Match state -->
+            <div class="result-state result-state--match">
+              <div class="result-eyebrow" data-i18n="state.match.eyebrow">
+                Most likely condition
+              </div>
+              <h3 id="out-diagnosis" class="result-diagnosis"></h3>
+              <div id="out-badges" class="result-badges"></div>
+
+              <div class="result-section">
+                <div class="result-section__head">
+                  <svg
+                    class="result-section__icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M9 11V7a3 3 0 1 1 6 0v4" />
+                    <path d="M5 11h14l-1 9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 11z" />
+                  </svg>
+                  <h4 class="result-section__title" data-i18n="state.match.careTitle">
+                    Recommended care
+                  </h4>
+                </div>
+                <p id="out-treatment" class="result-treatment"></p>
+                <p id="treatment-lang-note" class="result-langnote hidden"></p>
+              </div>
+
+              <p class="result-fineprint" data-i18n="state.match.fineprint">
+                Information shown is for educational support; final diagnosis
+                and treatment must come from a clinician.
+              </p>
+            </div>
+
+            <!-- No-match state -->
+            <div class="result-state result-state--nomatch">
+              <svg
+                class="result-state__art"
+                viewBox="0 0 80 80"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="40" cy="40" r="30" />
+                <path d="M28 50c4-4 20-4 24 0" />
+                <line x1="28" y1="32" x2="34" y2="36" />
+                <line x1="34" y1="32" x2="28" y2="36" />
+                <line x1="46" y1="32" x2="52" y2="36" />
+                <line x1="52" y1="32" x2="46" y2="36" />
+              </svg>
+              <p class="result-state__title" data-i18n="state.nomatch.title">
+                No clear match
+              </p>
+              <p class="result-state__hint" data-i18n="state.nomatch.hint">
+                The symptom pattern does not match a condition in this rule
+                base. Please consult a healthcare professional.
+              </p>
+            </div>
+
+            <!-- Loading state -->
+            <div class="result-state result-state--loading">
+              <span class="loader" aria-hidden="true"></span>
+              <p class="result-state__title" data-i18n="state.loading.title">
+                Analyzing symptoms
+              </p>
+              <p class="result-state__hint" data-i18n="state.loading.hint">
+                Reasoning over the rule base…
+              </p>
+            </div>
+
+            <!-- Error state -->
+            <div class="result-state result-state--error">
+              <svg
+                class="result-state__art"
+                viewBox="0 0 80 80"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="40" cy="40" r="30" />
+                <line x1="40" y1="26" x2="40" y2="44" />
+                <circle cx="40" cy="52" r="1.5" fill="currentColor" />
+              </svg>
+              <p class="result-state__title" data-i18n="state.error.title">
+                Something went wrong
+              </p>
+              <p id="error-message" class="result-state__hint" data-i18n="state.error.default">
+                We could not reach the assessment engine. Please refresh the
+                page.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="site-footer__inner">
+        <span data-i18n="footer.line1">© 2026 Taibah University</span>
+        <span class="site-footer__sep" aria-hidden="true">·</span>
+        <span data-i18n="footer.line2"
+          >College of Computer Science and Engineering</span
+        >
+      </div>
+    </footer>
+
+    <!--
+      Tau Prolog: classic script so window.pl is set (works offline with
+      file://-disabled fetch when using npm start, and avoids ESM import issues).
+    -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/tau-prolog@0.3.4/modules/core.js"
+      crossorigin="anonymous"
+    ></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "skin-disease-expert-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI201 group project: Prolog knowledge base + optional Tau Prolog static site",
+  "scripts": {
+    "start": "serve -s .",
+    "serve": "serve -s .",
+    "verify": "node verify_tau.cjs"
+  },
+  "dependencies": {
+    "serve": "^14.2.4"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "tau-prolog": "^0.3.4"
+  }
+}
